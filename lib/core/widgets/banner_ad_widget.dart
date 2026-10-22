@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../services/ad_service.dart' show FlashcardAdsManager;
+import '../services/iap_service.dart' show PremiumManager;
 
 /// A widget that displays a banner ad for flashcard app
 class BannerAdWidget extends StatefulWidget {
@@ -18,17 +19,30 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
   @override
   void initState() {
     super.initState();
+    PremiumManager.shared.statusNotifier.addListener(_onPremiumChanged);
     _loadAd();
   }
 
+  /// Drop the banner as soon as the ad removal purchase is granted or restored
+  void _onPremiumChanged() {
+    if (FlashcardAdsManager.canShowAds || _bannerAd == null) return;
+    _bannerAd?.dispose();
+    setState(() {
+      _bannerAd = null;
+      _isLoaded = false;
+    });
+  }
+
   void _loadAd() {
-    if (!FlashcardAdsManager.monetizationActive) return;
+    if (!FlashcardAdsManager.canShowAds) return;
 
     _bannerAd = FlashcardAdsManager.shared.buildBanner(
       onLoaded: (ad) {
+        if (!mounted) return;
         setState(() {
           _isLoaded = true;
         });
+        _onPremiumChanged();
       },
       onError: (ad, error) {
         ad.dispose();
@@ -40,12 +54,14 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
 
   @override
   void dispose() {
+    PremiumManager.shared.statusNotifier.removeListener(_onPremiumChanged);
     _bannerAd?.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    if (!FlashcardAdsManager.canShowAds) return const SizedBox.shrink();
     if (!_isLoaded || _bannerAd == null) {
       return const SizedBox(height: 50);
     }

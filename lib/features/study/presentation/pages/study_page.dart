@@ -69,7 +69,7 @@ class _StudyPageState extends State<StudyPage> {
   }
 
   Future<void> _loadInterstitialAd() async {
-    if (!FlashcardAdsManager.monetizationActive) return;
+    if (!FlashcardAdsManager.canShowAds) return;
 
     await InterstitialAd.load(
       adUnitId: FlashcardAdsManager.fullscreenUnitId,
@@ -275,7 +275,7 @@ class _StudyPageState extends State<StudyPage> {
     if (!mounted) return;
 
     // Show interstitial ad before navigating to results
-    if (_interstitialAd != null) {
+    if (_interstitialAd != null && FlashcardAdsManager.canShowAds) {
       _interstitialAd!.fullScreenContentCallback = FullScreenContentCallback(
         onAdDismissedFullScreenContent: (ad) {
           ad.dispose();

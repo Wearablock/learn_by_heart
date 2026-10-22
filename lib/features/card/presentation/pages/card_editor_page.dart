@@ -63,7 +63,7 @@ class _CardEditorPageState extends State<CardEditorPage> {
   }
 
   Future<void> _loadRewardedAd() async {
-    if (!FlashcardAdsManager.monetizationActive) return;
+    if (!FlashcardAdsManager.canShowAds) return;
     if (_isRewardedAdLoading) return;
     _isRewardedAdLoading = true;
 
@@ -126,7 +126,7 @@ class _CardEditorPageState extends State<CardEditorPage> {
     if (!_formKey.currentState!.validate()) return;
 
     // For new cards, show rewarded ad before saving
-    if (!isEditMode && _rewardedAd != null) {
+    if (!isEditMode && _rewardedAd != null && FlashcardAdsManager.canShowAds) {
       _showRewardedAdAndSave();
     } else {
       await _performSave();
