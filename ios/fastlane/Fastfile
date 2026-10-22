@@ -13,7 +13,7 @@ platform :ios do
       workspace: "Runner.xcworkspace",
       scheme: "Runner",
       export_options: {
-        method: "app-store-connect",
+        method: "app-store",
         signingStyle: "automatic",
         teamID: "52WXM3TBJ4"
       }
@@ -32,11 +32,14 @@ platform :ios do
       key_filepath: File.expand_path("~/.appstoreconnect/private_keys/AuthKey_H9Z8PM46JZ.p8")
     )
     
+    # 10-23 — 배포 인증서가 바뀌어 옛 프로필로는 내보내기가 막혔다 → Xcode 가 API 키로 프로필을 갱신하게 한다
+    signing_auth = "-allowProvisioningUpdates -authenticationKeyPath #{File.expand_path("~/.appstoreconnect/private_keys/AuthKey_H9Z8PM46JZ.p8")} -authenticationKeyID H9Z8PM46JZ -authenticationKeyIssuerID 61771d9b-ea3e-409d-9d3b-c4ee05e77ae8"
     build_app(
       workspace: "Runner.xcworkspace",
       scheme: "Runner",
+      xcargs: signing_auth,
       export_options: {
-        method: "app-store-connect",
+        method: "app-store",
         signingStyle: "automatic",
         teamID: "52WXM3TBJ4"
       }
