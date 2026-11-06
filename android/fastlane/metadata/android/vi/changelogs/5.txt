@@ -1,0 +1,6 @@
+- Hỗ trợ tốt hơn cho điện thoại Android mới
+- Gỡ quảng cáo giờ áp dụng cho mọi quảng cáo (Android)
+- Trên iPhone, chúng tôi hỏi trước khi hiển thị quảng cáo cá nhân hóa
+- Quyền micro chỉ được hỏi khi bạn chạm vào micro
+- Nút thêm không còn che thẻ cuối cùng của bạn
+- Sửa một số lỗi hiển thị nhỏ

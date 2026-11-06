@@ -1,0 +1,6 @@
+- Dukungan lebih baik untuk ponsel Android terbaru
+- Hapus Iklan kini berlaku untuk semua iklan (Android)
+- Di iPhone, kami kini meminta izin sebelum menampilkan iklan yang dipersonalisasi
+- Izin mikrofon hanya diminta saat Anda mengetuk mikrofon
+- Tombol tambah tidak lagi menutupi kartu terakhir Anda
+- Perbaikan tampilan kecil
