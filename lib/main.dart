@@ -24,7 +24,6 @@ void main() async {
   await DatabaseService.initialize();
   await SeedService.seedIfEmpty();
   await PremiumManager.shared.init();
-  await FlashcardAdsManager.shared.setup();
 
   final prefs = await SharedPreferences.getInstance();
   final showOnboarding = !(prefs.getBool('onboarding_complete') ?? false);
@@ -49,6 +48,10 @@ class _MyAppState extends State<MyApp> {
   void initState() {
     super.initState();
     _showOnboarding = widget.showOnboarding;
+    // Ask for tracking (iOS) after the first frame, then start the ads SDK.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      FlashcardAdsManager.shared.setup();
+    });
   }
 
   void _completeOnboarding() {

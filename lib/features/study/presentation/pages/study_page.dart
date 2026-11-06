@@ -54,7 +54,7 @@ class _StudyPageState extends State<StudyPage> {
   void initState() {
     super.initState();
     _answerController.addListener(_onTextChanged);
-    _initSpeech();
+    // Speech permission is asked when the mic is tapped (startListening initializes lazily).
     _loadCards();
     _loadInterstitialAd();
   }
@@ -69,6 +69,7 @@ class _StudyPageState extends State<StudyPage> {
   }
 
   Future<void> _loadInterstitialAd() async {
+    await FlashcardAdsManager.shared.ready;
     if (!FlashcardAdsManager.canShowAds) return;
 
     await InterstitialAd.load(
@@ -90,10 +91,6 @@ class _StudyPageState extends State<StudyPage> {
   void _onTextChanged() {
     // Trigger rebuild to update submit button state
     setState(() {});
-  }
-
-  Future<void> _initSpeech() async {
-    await _speechService.initialize();
   }
 
   Future<void> _loadCards() async {

@@ -95,7 +95,7 @@ class _OverallSummaryCard extends StatelessWidget {
               child: Column(
                 children: [
                   Text(
-                    '${averageAccuracy.toStringAsFixed(0)}%',
+                    totalStudied == 0 ? '—' : '${averageAccuracy.toStringAsFixed(0)}%',
                     style: theme.textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: theme.colorScheme.tertiary,

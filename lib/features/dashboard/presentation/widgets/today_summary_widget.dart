@@ -42,7 +42,7 @@ class TodaySummaryWidget extends StatelessWidget {
                 Expanded(
                   child: _StatItem(
                     icon: Icons.check_circle,
-                    label: '${accuracy.toStringAsFixed(0)}% ${l10n.accuracy}',
+                    label: studyCount == 0 ? '— ${l10n.accuracy}' : '${accuracy.toStringAsFixed(0)}% ${l10n.accuracy}',
                     color: theme.colorScheme.tertiary,
                   ),
                 ),

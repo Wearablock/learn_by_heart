@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:io';
+import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'iap_service.dart';
@@ -65,16 +67,40 @@ class FlashcardAdsManager {
   }
 
   /// Setup the ads SDK
+  final Completer<void> _ready = Completer<void>();
+
+  /// Completes once the tracking prompt (iOS) and SDK setup are done.
+  /// Ads must not be requested before this, so the first ad can be personalized.
+  Future<void> get ready => _ready.future;
+
   Future<void> setup() async {
-    if (!monetizationActive || _initialized) return;
+    if (!monetizationActive || _initialized) {
+      if (!_ready.isCompleted) _ready.complete();
+      return;
+    }
 
     try {
+      if (Platform.isIOS) {
+        final status = await AppTrackingTransparency.trackingAuthorizationStatus;
+        if (status == TrackingStatus.notDetermined) {
+          await Future.delayed(const Duration(milliseconds: 500));
+          var answer = await AppTrackingTransparency.requestTrackingAuthorization();
+          // The call can return before the user answers (app not active yet).
+          // Wait for a real answer so no ad is requested before it (max 30 s).
+          for (var i = 0; i < 60 && answer == TrackingStatus.notDetermined; i++) {
+            await Future.delayed(const Duration(milliseconds: 500));
+            answer = await AppTrackingTransparency.trackingAuthorizationStatus;
+          }
+          _debugLog('Tracking answer: $answer');
+        }
+      }
       await MobileAds.instance.initialize();
       _initialized = true;
       _debugLog('Ads SDK ready');
     } catch (e) {
       _debugLog('Ads SDK setup failed: $e');
     }
+    if (!_ready.isCompleted) _ready.complete();
   }
 
   /// Build a banner ad instance

@@ -19,7 +19,8 @@ class CardListView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.separated(
-      padding: const EdgeInsets.all(16),
+      // Bottom space so the add button never covers the last card's actions.
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
       itemCount: cards.length,
       separatorBuilder: (context, index) => const SizedBox(height: 12),
       itemBuilder: (context, index) {

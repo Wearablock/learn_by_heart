@@ -33,8 +33,10 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
     });
   }
 
-  void _loadAd() {
+  Future<void> _loadAd() async {
     if (!FlashcardAdsManager.canShowAds) return;
+    await FlashcardAdsManager.shared.ready;
+    if (!mounted || !FlashcardAdsManager.canShowAds) return;
 
     _bannerAd = FlashcardAdsManager.shared.buildBanner(
       onLoaded: (ad) {

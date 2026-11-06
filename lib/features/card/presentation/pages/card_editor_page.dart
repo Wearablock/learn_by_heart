@@ -63,6 +63,7 @@ class _CardEditorPageState extends State<CardEditorPage> {
   }
 
   Future<void> _loadRewardedAd() async {
+    await FlashcardAdsManager.shared.ready;
     if (!FlashcardAdsManager.canShowAds) return;
     if (_isRewardedAdLoading) return;
     _isRewardedAdLoading = true;

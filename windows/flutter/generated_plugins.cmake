@@ -3,7 +3,7 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
-  isar_flutter_libs
+  isar_community_flutter_libs
   speech_to_text_windows
   url_launcher_windows
 )
