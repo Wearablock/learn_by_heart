@@ -1,5 +1,3 @@
-- Bessere Unterstützung für neuere Android-Geräte
-- „Werbung entfernen“ gilt jetzt für alle Anzeigen (Android)
 - Auf dem iPhone fragen wir jetzt, bevor personalisierte Werbung angezeigt wird
 - Die Mikrofonberechtigung wird erst beim Tippen auf das Mikrofon abgefragt
 - Die Hinzufügen-Taste verdeckt deine letzte Karte nicht mehr

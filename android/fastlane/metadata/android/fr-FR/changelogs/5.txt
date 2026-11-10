@@ -1,6 +1,5 @@
 - Meilleure prise en charge des téléphones Android récents
 - Supprimer les pubs s'applique désormais à toutes les publicités (Android)
-- Sur iPhone, nous demandons votre accord avant d'afficher des publicités personnalisées
 - L'accès au micro n'est demandé que lorsque vous touchez le micro
 - Le bouton d'ajout ne masque plus votre dernière carte
 - Petites corrections d'affichage

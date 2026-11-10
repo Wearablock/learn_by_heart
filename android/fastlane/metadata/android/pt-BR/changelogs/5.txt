@@ -1,6 +1,5 @@
 - Melhor suporte para celulares Android mais recentes
 - Remover anúncios agora vale para todos os anúncios (Android)
-- No iPhone, agora pedimos permissão antes de mostrar anúncios personalizados
 - A permissão do microfone só é pedida quando você toca no microfone
 - O botão de adicionar não cobre mais o seu último cartão
 - Pequenas correções de exibição

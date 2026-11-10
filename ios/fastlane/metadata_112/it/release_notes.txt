@@ -1,5 +1,3 @@
-- Supporto migliorato per i telefoni Android più recenti
-- Rimuovi pubblicità ora si applica a tutti gli annunci (Android)
 - Su iPhone ora chiediamo il consenso prima di mostrare annunci personalizzati
 - Il permesso del microfono viene chiesto solo quando tocchi il microfono
 - Il pulsante Aggiungi non copre più l'ultima scheda

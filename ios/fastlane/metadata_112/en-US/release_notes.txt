@@ -1,5 +1,3 @@
-- Better support for newer Android phones
-- Remove Ads now applies to every ad (Android)
 - On iPhone, we now ask before showing personalized ads
 - The microphone permission is asked only when you tap the mic
 - The add button no longer covers your last card

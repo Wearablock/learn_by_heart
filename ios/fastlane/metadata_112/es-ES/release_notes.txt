@@ -1,5 +1,3 @@
-- Mejor compatibilidad con los teléfonos Android más recientes
-- Quitar anuncios ahora se aplica a todos los anuncios (Android)
 - En iPhone, ahora preguntamos antes de mostrar anuncios personalizados
 - El permiso del micrófono se pide solo al tocar el micrófono
 - El botón de añadir ya no tapa tu última tarjeta
